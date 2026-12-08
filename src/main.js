@@ -6,11 +6,7 @@ import { renderAppContent } from "./util";
   const hash = params.get("hash");
 
   if (!hash) {
-    renderAppContent(`
-<section class="flex min-h-screen items-center justify-center">
-  <h1 class="text-3xl font-bold">No hash parameter.</h1>
-</section>
-`);
+    renderAppContent("Error: No hash parameter!");
     return;
   }
 
@@ -31,11 +27,7 @@ import { renderAppContent } from "./util";
   const settings = data.filter((item) => item.key === "settings");
 
   if (!matchedData.length || !settings) {
-    renderAppContent(`
-<section class="flex min-h-screen items-center justify-center">
-  <h1 class="text-3xl font-bold">Invalid hash.</h1>
-</section>
-`);
+    renderAppContent("Error: Invalid hash!");
     return;
   }
 
