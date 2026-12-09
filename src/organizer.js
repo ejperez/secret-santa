@@ -17,7 +17,8 @@ import { renderAppContent } from "./util";
   };
 
   const { data, error } = await supabase
-    .from("draw_names_settings")
+    .schema("draw_names")
+    .from("settings")
     .select()
     .eq("key", "participants");
 
@@ -76,7 +77,8 @@ import { renderAppContent } from "./util";
     );
 
     const { data, error } = await supabase
-      .from("draw_names_settings")
+      .schema("draw_names")
+      .from("settings")
       .update({ value: drawedNames })
       .eq("key", "participants")
       .select();

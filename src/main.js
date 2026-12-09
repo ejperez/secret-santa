@@ -11,7 +11,8 @@ import { renderAppContent } from "./util";
   }
 
   const { data, error } = await supabase
-    .from("draw_names_settings")
+    .schema("draw_names")
+    .from("settings")
     .select("*")
     .or("key.eq.participants,key.eq.settings");
 
